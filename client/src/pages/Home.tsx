@@ -225,6 +225,101 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BENEFICIOS DETALLADOS SECTION */}
+      <section className="py-20 md:py-32 container relative">
+        <div className="relative z-10 max-w-5xl mx-auto">
+          <div className="text-center mb-16 animate-fade-in-up">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-4">
+              ¿Qué lograrás con el Protocolo?
+            </h2>
+            <p className="text-lg md:text-xl text-white/80">
+              5 cambios reales que notarás desde la primera noche
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Beneficio 1 */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-8 hover:bg-white/15 transition-all duration-300 animate-fade-in-up group">
+              <div className="w-14 h-14 rounded-lg bg-amber-500/20 flex items-center justify-center mb-6 group-hover:bg-amber-500/30 transition-all duration-300">
+                <span className="text-3xl">🧠</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-white">Mente más tranquila</h3>
+              <p className="text-white/80 leading-relaxed">
+                Aprenderás a soltar los pensamientos del día y a calmar el ruido mental que te mantiene despierta.
+              </p>
+            </div>
+
+            {/* Beneficio 2 */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-8 hover:bg-white/15 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '100ms' }}>
+              <div className="w-14 h-14 rounded-lg bg-blue-500/20 flex items-center justify-center mb-6 group-hover:bg-blue-500/30 transition-all duration-300">
+                <span className="text-3xl">😴</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-white">Sueño más profundo</h3>
+              <p className="text-white/80 leading-relaxed">
+                No dormirás más horas, pero descansarás mejor. Tu cuerpo entrará en un estado de relajación real.
+              </p>
+            </div>
+
+            {/* Beneficio 3 */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-8 hover:bg-white/15 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '200ms' }}>
+              <div className="w-14 h-14 rounded-lg bg-green-500/20 flex items-center justify-center mb-6 group-hover:bg-green-500/30 transition-all duration-300">
+                <span className="text-3xl">⚡</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-white">Más energía al despertar</h3>
+              <p className="text-white/80 leading-relaxed">
+                Te levantarás sin ese cansancio acumulado. Sentirás que realmente descansaste durante la noche.
+              </p>
+            </div>
+
+            {/* Beneficio 4 */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-8 hover:bg-white/15 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '300ms' }}>
+              <div className="w-14 h-14 rounded-lg bg-purple-500/20 flex items-center justify-center mb-6 group-hover:bg-purple-500/30 transition-all duration-300">
+                <span className="text-3xl">🛡️</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-white">Menos ansiedad nocturna</h3>
+              <p className="text-white/80 leading-relaxed">
+                Dejarás de pelear con tu mente al acostarte. Tu sistema nervioso aprenderá que es seguro relajarse.
+              </p>
+            </div>
+
+            {/* Beneficio 5 */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-8 hover:bg-white/15 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '400ms' }}>
+              <div className="w-14 h-14 rounded-lg bg-pink-500/20 flex items-center justify-center mb-6 group-hover:bg-pink-500/30 transition-all duration-300">
+                <span className="text-3xl">🌙</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-white">Rutina que funciona</h3>
+              <p className="text-white/80 leading-relaxed">
+                Tendrás un protocolo simple y real que puedes hacer cada noche. Sin complicaciones, sin esfuerzo.
+              </p>
+            </div>
+
+            {/* Beneficio 6 */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-8 hover:bg-white/15 transition-all duration-300 animate-fade-in-up group" style={{ animationDelay: '500ms' }}>
+              <div className="w-14 h-14 rounded-lg bg-cyan-500/20 flex items-center justify-center mb-6 group-hover:bg-cyan-500/30 transition-all duration-300">
+                <span className="text-3xl">💪</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-white">Confianza en ti misma</h3>
+              <p className="text-white/80 leading-relaxed">
+                Recuperarás la sensación de control sobre tu descanso. Sabrás qué hacer cuando la mente no se apaga.
+              </p>
+            </div>
+          </div>
+
+          {/* Nota importante */}
+          <div className="mt-16 bg-gradient-to-r from-blue-500/10 to-purple-500/10 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/20 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
+            <p className="text-center text-white/90 text-lg">
+              <strong>⏱️ Tiempo:</strong> Solo 5 minutos cada noche
+              <br className="hidden md:block" />
+              <strong className="ml-0 md:ml-8">📱 Formato:</strong> Simple, práctico, sin complicaciones
+              <br className="hidden md:block" />
+              <strong className="ml-0 md:ml-8">✓ Resultado:</strong> Cambios reales desde la primera noche
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="section-divider"></div>
+
       {/* PROPUESTA DE VALOR SECTION */}
       <section className="py-20 md:py-32 container relative">
         <div
