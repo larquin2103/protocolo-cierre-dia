@@ -289,7 +289,6 @@ export default function Home() {
             <HubSpotForm
               portalId="244032023"
               formId="45c189a9-b8d3-4c1b-b8ba-f5b3d3740e95"
-              redirectUrl="/thank-you"
             />
           </div>
 

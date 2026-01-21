@@ -1,60 +1,34 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 interface HubSpotFormProps {
   portalId: string;
   formId: string;
-  redirectUrl?: string;
 }
 
 /**
  * Componente para incrustar el formulario de HubSpot
- * Con soporte para redirección post-envío a página de agradecimiento
+ * La redirección se maneja vía script externo (hubspot-redirect.js)
  */
 export function HubSpotForm({
   portalId,
   formId,
-  redirectUrl = '/thank-you',
 }: HubSpotFormProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    // Cargar el script de HubSpot si no está cargado
+    // El script hubspot-redirect.js se encarga de la redirección
+    // Este componente solo renderiza el iframe del formulario
+    
+    // Asegurar que HubSpot se carga
     if (!window.hbspt) {
       const script = document.createElement('script');
       script.src = 'https://js-na2.hsforms.net/forms/embed/244032023.js';
       script.async = true;
       script.defer = true;
-      script.onload = () => {
-        setupFormListener();
-      };
       document.body.appendChild(script);
-    } else {
-      setupFormListener();
     }
-
-    function setupFormListener() {
-      // Esperar a que HubSpot esté disponible
-      const checkInterval = setInterval(() => {
-        if (window.hbspt && window.hbspt.forms) {
-          window.hbspt.forms.addEventListener('onFormSubmit', () => {
-            // Redirigir a la página de agradecimiento
-            setTimeout(() => {
-              window.location.href = redirectUrl;
-            }, 1000);
-          });
-          clearInterval(checkInterval);
-        }
-      }, 100);
-
-      // Limpiar el intervalo después de 10 segundos si no se encuentra hbspt
-      setTimeout(() => {
-        clearInterval(checkInterval);
-      }, 10000);
-    }
-  }, [redirectUrl]);
+  }, []);
 
   return (
-    <div ref={containerRef}>
+    <div>
       <div
         className="hs-form-frame"
         data-region="na2"
@@ -70,7 +44,7 @@ declare global {
   interface Window {
     hbspt?: {
       forms: {
-        addEventListener: (event: string, callback: () => void) => void;
+        addEventListener: (event: string, callback: (data: any) => void) => void;
         create: (options: any) => void;
       };
     };
