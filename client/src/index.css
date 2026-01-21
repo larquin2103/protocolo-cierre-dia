@@ -43,7 +43,7 @@
 }
 
 :root {
-  /* Paleta de colores cálida y minimalista */
+  /* Paleta premium y moderna */
   --primary: oklch(0.65 0.12 45);
   --primary-foreground: oklch(0.98 0.001 286);
   --sidebar-primary: oklch(0.65 0.12 45);
@@ -56,16 +56,16 @@
   --radius: 0.65rem;
   
   /* Fondo y texto principal */
-  --background: oklch(0.98 0.001 286);
-  --foreground: oklch(0.25 0.015 65);
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.2 0.01 65);
   
   /* Tarjetas */
-  --card: oklch(0.98 0.001 286);
-  --card-foreground: oklch(0.25 0.015 65);
+  --card: oklch(0.99 0 0);
+  --card-foreground: oklch(0.2 0.01 65);
   
   /* Popover */
-  --popover: oklch(0.98 0.001 286);
-  --popover-foreground: oklch(0.25 0.015 65);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.2 0.01 65);
   
   /* Secundario */
   --secondary: oklch(0.95 0.001 286);
@@ -77,7 +77,7 @@
   
   /* Accent */
   --accent: oklch(0.65 0.12 45);
-  --accent-foreground: oklch(0.98 0.001 286);
+  --accent-foreground: oklch(0.99 0 0);
   
   /* Destructive */
   --destructive: oklch(0.577 0.245 27.325);
@@ -89,19 +89,19 @@
   --ring: oklch(0.65 0.12 45);
   
   /* Sidebar */
-  --sidebar: oklch(0.98 0.001 286);
-  --sidebar-foreground: oklch(0.25 0.015 65);
+  --sidebar: oklch(0.99 0 0);
+  --sidebar-foreground: oklch(0.2 0.01 65);
   --sidebar-accent: oklch(0.95 0.001 286);
-  --sidebar-accent-foreground: oklch(0.25 0.015 65);
+  --sidebar-accent-foreground: oklch(0.2 0.01 65);
   --sidebar-border: oklch(0.90 0.002 286);
   --sidebar-ring: oklch(0.65 0.12 45);
 }
 
 .dark {
   --primary: oklch(0.65 0.12 45);
-  --primary-foreground: oklch(0.98 0.001 286);
+  --primary-foreground: oklch(0.99 0 0);
   --sidebar-primary: oklch(0.65 0.12 45);
-  --sidebar-primary-foreground: oklch(0.98 0.001 286);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.85 0.005 65);
   --card: oklch(0.21 0.006 285.885);
@@ -113,7 +113,7 @@
   --muted: oklch(0.274 0.006 286.033);
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.65 0.12 45);
-  --accent-foreground: oklch(0.98 0.001 286);
+  --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
@@ -185,13 +185,13 @@
     }
   }
 
-  /* Estilos personalizados para la landing */
+  /* TIPOGRAFÍA ELEGANTE */
   .heading-xl {
-    @apply font-serif text-5xl md:text-6xl font-bold leading-tight text-foreground;
+    @apply font-serif text-5xl md:text-7xl font-bold leading-tight text-foreground tracking-tight;
   }
 
   .heading-lg {
-    @apply font-serif text-3xl md:text-4xl font-semibold leading-tight text-foreground;
+    @apply font-serif text-3xl md:text-5xl font-semibold leading-tight text-foreground tracking-tight;
   }
 
   .heading-md {
@@ -199,22 +199,191 @@
   }
 
   .body-lg {
-    @apply text-lg md:text-xl leading-relaxed text-foreground;
+    @apply text-lg md:text-xl leading-relaxed text-foreground/85;
   }
 
   .body-base {
-    @apply text-base md:text-lg leading-relaxed text-foreground;
+    @apply text-base md:text-lg leading-relaxed text-foreground/80;
   }
 
+  /* BOTONES PREMIUM */
   .btn-primary {
-    @apply px-8 py-3 rounded-lg bg-accent text-accent-foreground font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95;
+    @apply px-8 py-4 rounded-xl bg-accent text-accent-foreground font-semibold text-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 active:scale-95 relative overflow-hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full transition-transform duration-500;
+  }
+
+  .btn-primary:hover::before {
+    transform: translateX(100%);
+  }
+
+  .btn-primary span {
+    @apply relative z-10;
   }
 
   .btn-secondary {
-    @apply px-8 py-3 rounded-lg border-2 border-accent text-accent font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground;
+    @apply px-8 py-4 rounded-xl border-2 border-accent text-accent font-semibold text-lg transition-all duration-300 hover:bg-accent hover:text-accent-foreground hover:shadow-lg;
   }
 
-  .section-divider {
-    @apply h-px bg-border my-12 md:my-16;
+  .btn-outline {
+    @apply px-6 py-3 rounded-lg border border-foreground/20 text-foreground font-medium transition-all duration-300 hover:border-accent hover:text-accent;
   }
+
+  /* SECCIÓN DIVIDER */
+  .section-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent my-12 md:my-20;
+  }
+
+  /* ANIMACIONES PERSONALIZADAS */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(205, 140, 80, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(205, 140, 80, 0.6);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  .animate-fade-in-down {
+    animation: fadeInDown 0.8s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* TARJETAS PREMIUM */
+  .card-premium {
+    @apply bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-border/50 hover:border-accent/30;
+  }
+
+  .card-testimonial {
+    @apply bg-gradient-to-br from-secondary/50 to-secondary/30 rounded-xl p-6 border border-border/30 hover:border-accent/50 transition-all duration-300;
+  }
+
+  /* HERO OVERLAY MEJORADO */
+  .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/40;
+  }
+
+  /* EFECTO GLASSMORPHISM */
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl;
+  }
+
+  /* GRADIENT TEXT */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent via-orange-500 to-amber-600 bg-clip-text text-transparent;
+  }
+
+  /* HOVER EFFECTS */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-accent/50;
+  }
+}
+
+/* ESTILOS GLOBALES ADICIONALES */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll bar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+/* Selección de texto */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
