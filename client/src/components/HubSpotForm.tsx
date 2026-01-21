@@ -8,12 +8,12 @@ interface HubSpotFormProps {
 
 /**
  * Componente para incrustar el formulario de HubSpot
- * Con soporte para redirección post-envío a WhatsApp
+ * Con soporte para redirección post-envío a página de agradecimiento
  */
 export function HubSpotForm({
   portalId,
   formId,
-  redirectUrl = 'https://bit.ly/3YMEHWF',
+  redirectUrl = '/thank-you',
 }: HubSpotFormProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -37,13 +37,10 @@ export function HubSpotForm({
       const checkInterval = setInterval(() => {
         if (window.hbspt && window.hbspt.forms) {
           window.hbspt.forms.addEventListener('onFormSubmit', () => {
-            // Mostrar mensaje de éxito
-            console.log('Formulario enviado, redirigiendo...');
-            
-            // Redirigir después de un pequeño delay
+            // Redirigir a la página de agradecimiento
             setTimeout(() => {
               window.location.href = redirectUrl;
-            }, 1500);
+            }, 1000);
           });
           clearInterval(checkInterval);
         }
