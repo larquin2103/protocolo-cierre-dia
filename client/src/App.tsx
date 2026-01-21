@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import { SEOSchema } from "./components/SEOSchema";
 
 
 function Router() {
@@ -31,6 +32,7 @@ function App() {
         // switchable
       >
         <TooltipProvider>
+          <SEOSchema />
           <Toaster />
           <Router />
         </TooltipProvider>
